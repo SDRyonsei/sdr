@@ -1,0 +1,127 @@
+/* The original SDR site uses HS산토끼체 and KoPubWorld Dotum Medium.
+   Local web-font subsets preserve the exact original glyph shapes. */
+@font-face {
+  font-family: "HS산토끼체";
+  src: url("./assets/fonts/HSSanTokki2.0.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoPubDotum Medium";
+  src: url("./assets/fonts/KoPubWorldDotumMedium.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --blue: #77deef; --gray: #6f6f6f; --dark: #3f3f3f; }
+* { box-sizing: border-box; }
+body {
+  margin: 8px;
+  background: white;
+  color: var(--gray);
+  font-family: "KoPubDotum Medium", sans-serif;
+  font-weight: 400;
+  word-break: keep-all;
+}
+.hero {
+  position: relative;
+  padding-top: 92px;
+  overflow: visible;
+  text-align: center;
+  background: #fff;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.hero-line { display: block; }
+.hero-line + .hero-line { margin-top: 42px; }
+.hero-line strong {
+  font-family: "HS산토끼체", sans-serif;
+  color: var(--dark);
+  font-size: 44px;
+  font-weight: 400;
+}
+.image-container {
+  width: min(100%, 730px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(5px, 1vw, 14px);
+  position: relative;
+  margin: 22px auto 0;
+  padding: 0 clamp(4px, 1vw, 10px);
+}
+.mascot { display: block; height: auto; flex-shrink: 1; object-fit: contain; position: relative; }
+.mascot.small { width: 13%; }
+.mascot.medium { width: 19%; }
+.mascot.large {
+  width: 29%;
+  margin-bottom: -105px;
+  z-index: 2;
+}
+.recruit {
+  background: var(--blue);
+  color: #fff;
+  padding: 250px 0 95px;
+  min-height: 770px;
+  overflow: hidden;
+}
+.content { width: min(800px, 76%); margin: 0 auto; }
+.recruit-copy h2 {
+  font-family: "HS산토끼체", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+.recruit-copy p { font-size: 17px; line-height: 1.5; margin: 0 0 13px; font-weight: 400; }
+.recruit-button {
+  display: inline-flex;
+  min-width: 172px;
+  min-height: 50px;
+  padding: 11px 24px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  border-radius: 32px;
+  background: white;
+  color: var(--blue);
+  font: 400 15px "HS산토끼체", sans-serif;
+  text-decoration: none;
+  transition: color .18s ease, box-shadow .18s ease;
+}
+.recruit-button:hover { color: #319eb4; box-shadow: 0 3px 8px #1594b52a; }
+.recruit-button:focus-visible, footer a:focus-visible { outline: 3px solid #2c6a7c; outline-offset: 5px; }
+.recruit-image { display: block; width: min(550px, 100%); height: auto; margin: 0 0 0 auto; }
+footer {
+  background: var(--gray);
+  color: white;
+  padding: 27px 12px 20px;
+  text-align: center;
+  font-family: "KoPubDotum Medium", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+footer a { display: block; color: inherit; text-decoration: none; }
+footer a + a { margin-top: 7px; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 700px) {
+  body { margin: 0; }
+  .hero { padding-top: 80px; }
+  .hero h1 { font-size: clamp(25px, 5.8vw, 35px); }
+  .hero-line strong { font-size: clamp(28px, 6.2vw, 38px); }
+  .hero-line + .hero-line { margin-top: 28px; }
+  .image-container { margin-top: 23px; gap: 5px; width: 97%; }
+  .mascot.large { margin-bottom: clamp(-66px, -11vw, -38px); }
+  .recruit { padding: 120px 0 46px; min-height: auto; }
+  .content { width: 83%; }
+  .recruit-copy h2 { font-size: 23px; margin-bottom: 15px; }
+  .recruit-copy p { font-size: 15px; line-height: 1.65; }
+  .recruit-button { margin-top: 18px; font-size: 14px; min-height: 47px; }
+  .recruit-image { margin-top: 32px; }
+  footer { padding: 21px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

@@ -12,7 +12,20 @@
   <link rel="stylesheet" href="./style.css">
   <title>선뚜리 9기 모집 | 연세대학교</title>
 </head>
-<body>
+<body id="top">
+  <nav class="menu" aria-label="모집 안내">
+    <div class="content">
+      <a class="brand" href="#top" aria-label="선뚜리 맨 위로">
+        <img src="./assets/logo.webp" alt="" width="34" height="34">
+        <span>선뚜리</span>
+      </a>
+      <a href="#about">단체 소개</a>
+      <a href="#roles">직무 소개</a>
+      <a href="#apply">지원·일정</a>
+      <a href="#onboarding">온보딩</a>
+    </div>
+  </nav>
+
   <main>
     <header class="hero">
       <h1>
@@ -22,6 +35,7 @@
         </svg>
         선뚜리 9기 모집
       </h1>
+      <p class="slogan" lang="en"><strong>SDR ALWAYS BESIDE YOU,</strong> Not-For-Profit, but for a Better Yonsei Society</p>
       <div class="image-container">
         <img class="mascot small" src="./assets/gift.webp" alt="" width="1080" height="1080">
         <img class="mascot medium" src="./assets/surprise.webp" alt="" width="1080" height="1080">
@@ -45,7 +59,7 @@
       </div>
     </section>
 
-    <section class="content about" aria-labelledby="about-title">
+    <section class="content about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">단체 소개</h2>
       <div>
         <p>선뚜리는 연세인의 대학 생활 속 문제를 발견하고 함께 해결하며, ‘연세’라는 이유만으로 건강한 연결을 만들어나가는 학생 주도의 공동체입니다. 학번과 전공, 나이와 배경의 경계를 넘어 연세인이라면 누구나 함께할 수 있는 공동체를 지향하고 있습니다.</p>
@@ -54,62 +68,79 @@
       </div>
     </section>
 
-    <section class="content roles" aria-labelledby="roles-title">
+    <section class="content roles" id="roles" aria-labelledby="roles-title">
       <h2 id="roles-title">직무 소개</h2>
-      <div class="columns" aria-hidden="true"><span>직무</span><span>세부 업무</span></div>
-      <div class="role">
-        <h3><img src="./assets/cheers.webp" alt="" width="1080" height="1080">콘텐츠, 마케팅</h3>
-        <div>
-          <ul>
-            <li>선뚜리의 브랜드 및 캐릭터 IP 마케팅 전략 수립</li>
-            <li>SNS 홍보 콘텐츠 및 마케팅 캠페인 기획·제작</li>
-            <li>소비자 반응 분석을 통한 마케팅 전략 개선</li>
-          </ul>
-        </div>
-      </div>
-      <div class="role">
-        <h3><img src="./assets/gift.webp" alt="" width="1080" height="1080">IP사업부</h3>
-        <div>
-          <h4>IP 상품 기획</h4>
-          <ul>
-            <li>선뚜리 캐릭터를 활용한 신규 상품 및 사업 기획</li>
-            <li>소비자 수요 분석 및 시장 트렌드 조사</li>
-            <li>상품 콘셉트 설정 및 출시 전략 수립</li>
-          </ul>
-          <h4>IP 상품 개발</h4>
-          <ul>
-            <li>선뚜리 캐릭터를 활용한 상품 디자인 및 개발</li>
-            <li>상품의 시제품 제작 및 디자인 구체화</li>
-            <li>상품 제작부터 실제 출시까지의 과정 참여</li>
-          </ul>
-        </div>
-      </div>
-      <div class="role">
-        <h3><img src="./assets/surprise.webp" alt="" width="1080" height="1080">웹/앱 개발</h3>
-        <div>
-          <h4>프론트엔드<br>디자이너</h4>
-          <ul>
-            <li>연세인의 대학 생활을 위한 웹·앱 서비스 디자인</li>
-            <li>사용자 경험을 고려한 화면 및 인터페이스 설계</li>
-            <li>개발 직무와의 협업을 통한 서비스 구현</li>
-          </ul>
-          <h4>웹/앱 개발</h4>
-          <ul>
-            <li>연세인의 대학 생활 속 문제를 해결하는 서비스개발</li>
-            <li>웹·앱의 기능 구현 및 서비스 구축</li>
-            <li>사용자 피드백을 바탕으로 한 서비스 개선</li>
-          </ul>
-        </div>
-      </div>
-      <div class="role">
-        <h3><img src="./assets/delight.webp" alt="" width="1080" height="1080">선뚜리 공통</h3>
-        <div>
-          <ul>
-            <li>선뚜리 주관 이벤트 진행</li>
-            <li>신규 이벤트 및 프로젝트 탐색</li>
-          </ul>
-        </div>
-      </div>
+      <table aria-labelledby="roles-title">
+        <thead>
+          <tr>
+            <th scope="col">직무</th>
+            <th scope="col">세부 업무</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <img src="./assets/cheers.webp" alt="" width="1080" height="1080">콘텐츠, 마케팅
+            </th>
+            <td>
+              <ul>
+                <li>선뚜리의 브랜드 및 캐릭터 IP 마케팅 전략 수립</li>
+                <li>SNS 홍보 콘텐츠 및 마케팅 캠페인 기획·제작</li>
+                <li>소비자 반응 분석을 통한 마케팅 전략 개선</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <img src="./assets/gift.webp" alt="" width="1080" height="1080">IP사업부
+            </th>
+            <td>
+              <h3>IP 상품 기획</h3>
+              <ul>
+                <li>선뚜리 캐릭터를 활용한 신규 상품 및 사업 기획</li>
+                <li>소비자 수요 분석 및 시장 트렌드 조사</li>
+                <li>상품 콘셉트 설정 및 출시 전략 수립</li>
+              </ul>
+              <h3>IP 상품 개발</h3>
+              <ul>
+                <li>선뚜리 캐릭터를 활용한 상품 디자인 및 개발</li>
+                <li>상품의 시제품 제작 및 디자인 구체화</li>
+                <li>상품 제작부터 실제 출시까지의 과정 참여</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <img src="./assets/surprise.webp" alt="" width="1080" height="1080">웹/앱 개발
+            </th>
+            <td>
+              <h3>프론트엔드<br>디자이너</h3>
+              <ul>
+                <li>연세인의 대학 생활을 위한 웹·앱 서비스 디자인</li>
+                <li>사용자 경험을 고려한 화면 및 인터페이스 설계</li>
+                <li>개발 직무와의 협업을 통한 서비스 구현</li>
+              </ul>
+              <h3>웹/앱 개발</h3>
+              <ul>
+                <li>연세인의 대학 생활 속 문제를 해결하는 서비스개발</li>
+                <li>웹·앱의 기능 구현 및 서비스 구축</li>
+                <li>사용자 피드백을 바탕으로 한 서비스 개선</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <img src="./assets/delight.webp" alt="" width="1080" height="1080">선뚜리 공통
+            </th>
+            <td>
+              <ul>
+                <li>선뚜리 주관 이벤트 진행</li>
+                <li>신규 이벤트 및 프로젝트 탐색</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <div class="content details" id="apply">
@@ -135,12 +166,12 @@
       </section>
     </div>
 
-    <section class="onboarding" aria-labelledby="onboarding-title">
+    <section class="onboarding" id="onboarding" aria-labelledby="onboarding-title">
       <div class="content">
         <h2 id="onboarding-title">온보딩 일정</h2>
         <div class="overview">
           <div>
-            <h3>온보딩?</h3>
+            <h3>온보딩이란</h3>
             <p>온보딩은 2월 한 달간 진행되는 4주간의 활동 준비 과정입니다. 선뚜리의 정체성과 활동 방향을 이해하고, 각 직무의 역할과 실무에 필요한 기초 역량을 익히는 시간을 갖습니다. 또한 소규모 프로젝트를 직접 기획하고 실행하며 구성원들과 협업하는 경험을 쌓습니다. 이를 통해 선뚜리의 조직문화와 활동 방식에 자연스럽게 적응하고, 3월부터 시작되는 본격적인 활동을 준비합니다.</p>
           </div>
           <img src="./assets/akaraka.webp" alt="아카라카를 함께 즐기는 연뚜리와 친구" width="1987" height="1627">
@@ -188,10 +219,24 @@
         </div>
       </div>
     </section>
+
+    <div class="content upcoming">
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">1학기 프로젝트</h2>
+        <div class="placeholder">준비 중</div>
+      </section>
+      <section id="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">선뚜리 활동 후기</h2>
+        <div class="placeholder">인터뷰 / 사진 준비 중</div>
+      </section>
+      <section id="form" aria-labelledby="form-title">
+        <h2 id="form-title">구글 폼 링크</h2>
+        <div class="placeholder">준비 중</div>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <p>"SDR ALWAYS BESIDE YOU, Not-For-Profit, but for a Better Yonsei Society"</p>
     <a href="https://www.instagram.com/sdr_yonsei/" target="_blank" rel="noopener noreferrer">@sdr_yonsei</a>
     <a href="https://yonseiwiki.notion.site/6e3975aa690743c98e09035e16c2dc02?v=b83bbc5b963e4a12b657db848a1fa99a" target="_blank" rel="noopener noreferrer">Notion | 연세위키</a>
   </footer>

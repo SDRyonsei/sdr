@@ -22,6 +22,8 @@
 
 :root {
   --menu-height: 4.25rem;
+  --side-col: 30%;
+  --side-gap: clamp(28px, 4vw, 48px);
   --surface-page: #ffffff;
   --surface-brand: #77deef;
   --surface-subtle: #f7fbfc;
@@ -38,6 +40,8 @@
   --display: "Paperlogy", sans-serif;
   --shadow: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);
   --shadow-hover: 0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 2px -1px oklch(0 0 0 / 0.08), 0 2px 4px oklch(0 0 0 / 0.06);
+  --shadow-fab: 0 0 0 1px oklch(0 0 0 / 0.08), 0 4px 12px oklch(0 0 0 / 0.14), 0 8px 24px oklch(0 0 0 / 0.1);
+  --shadow-fab-hover: 0 0 0 1px oklch(0 0 0 / 0.12), 0 6px 16px oklch(0 0 0 / 0.18), 0 10px 28px oklch(0 0 0 / 0.12);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -58,6 +62,8 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
+h3 { font-size: 1.375rem; line-height: 1.35; letter-spacing: 0; }
+.roles h3, h4 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: 0; margin-bottom: 8px; }
 p, ul, dl, dd { margin: 0; }
 .about p, .overview p {
   text-align: justify;
@@ -203,28 +209,83 @@ p + p { margin-top: 14px; }
   fill: none;
 }
 .button svg path { vector-effect: non-scaling-stroke; }
+.button.primary {
+  margin-top: 0;
+  background: var(--accent);
+  color: var(--surface-page);
+}
+.fab {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding-bottom: 2px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface-page);
+  box-shadow: var(--shadow-fab);
+  font: 700 0.8125rem/1.2 var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab svg {
+  width: 1rem;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.fab svg path { vector-effect: non-scaling-stroke; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.button.primary:focus-visible, .fab:focus-visible { outline-color: var(--text-primary); }
 main:focus { outline: none; }
 @media (hover: hover) {
   .button:hover { box-shadow: var(--shadow-hover); }
+  .button.primary:hover { background: var(--accent-strong); }
+  .fab:hover { background: var(--accent-strong); box-shadow: var(--shadow-fab-hover); }
   .menu a:not(.brand):hover { color: var(--accent-strong); border-bottom-color: var(--accent); }
   .details a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 }
 .button:active { box-shadow: none; }
+.fab:active { box-shadow: var(--shadow); }
 
-h3 { font-size: 1.375rem; letter-spacing: 0; }
-.roles h3, h4 { font-size: 1.1875rem; letter-spacing: 0; margin-bottom: 8px; }
 ul { padding-inline-start: 1.2em; }
 li::marker { color: var(--accent); }
 ul + h3, ul + h4 { margin-top: 22px; }
-.about {
+
+.about, .roles, .onboarding, .apply { padding-block: 72px; }
+.about { border-bottom: 1px solid var(--border-subtle); }
+.about-body {
   display: grid;
-  grid-template-columns: 26% minmax(0, 1fr);
-  gap: 6%;
+  grid-template-columns: var(--side-col) minmax(0, 1fr);
+  column-gap: var(--side-gap);
 }
-.about, .roles, .details, .onboarding { padding-block: 72px; }
-.about, .roles { border-bottom: 1px solid var(--border-subtle); }
-.roles h2 { text-align: center; margin-bottom: 16px; }
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border-subtle);
+}
+.showcase h3 { margin-bottom: 14px; }
+
+.roles h2, .onboarding h2, .apply h2 {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.roles h2 { margin-bottom: 16px; }
 .roles table {
   width: 100%;
   border-collapse: collapse;
@@ -237,20 +298,17 @@ ul + h3, ul + h4 { margin-top: 22px; }
   overflow: hidden;
   clip-path: inset(50%);
 }
-.roles .col-role { width: 38%; }
-.roles .col-desc { width: 62%; }
-.roles tbody th { width: 38%; }
-.roles tbody td { width: 62%; }
+.roles .col-role, .roles tbody th { width: var(--side-col); }
+.roles .col-desc, .roles tbody td { width: calc(100% - var(--side-col)); }
 .roles th, .roles td { padding: 28px 0; }
 .roles th {
   color: var(--text-primary);
-  font: 700 1em/1.5 var(--display);
+  font: 700 1.375rem/1.35 var(--display);
   text-align: center;
 }
-.roles tbody th { font-size: 1.375rem; vertical-align: middle; }
-.roles tbody td { vertical-align: middle; }
+.roles tbody th, .roles tbody td { vertical-align: middle; }
 .roles td {
-  padding-inline: clamp(28px, 5vw, 56px) 4%;
+  padding-inline: var(--side-gap) 0;
   text-align: start;
 }
 .roles tbody tr + tr > * { border-top: 1px solid var(--border-subtle); }
@@ -258,31 +316,15 @@ ul + h3, ul + h4 { margin-top: 22px; }
 .roles img { width: 86px; margin: 0 auto 12px; }
 .roles ul { padding-inline-start: 1.2em; }
 
-.details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8%;
-}
-.details h2, .overview h3 { font-size: 1.4375rem; margin-bottom: 10px; }
-.details p + h2, dt:not(:first-child) { margin-top: 24px; }
-.details a {
-  display: block;
-  width: fit-content;
-  padding-block: 8px;
-  color: var(--accent-strong);
-  text-underline-offset: 4px;
-}
-dt { color: var(--text-primary); font: 700 1.1875rem/1.7 var(--display); }
-dd { white-space: pre-wrap; font-variant-numeric: tabular-nums; }
-
-.onboarding h2 { text-align: center; }
+.onboarding h2 { margin-bottom: 28px; }
 .overview {
   display: flex;
   align-items: center;
   gap: 6%;
-  margin-block: 28px 42px;
+  margin-bottom: 42px;
 }
 .overview > div { min-width: 0; }
+.overview h3 { margin-bottom: 10px; }
 .overview img { width: 35%; flex-shrink: 0; }
 .weeks {
   display: grid;
@@ -298,14 +340,35 @@ dd { white-space: pre-wrap; font-variant-numeric: tabular-nums; }
 }
 .weeks h3 { color: var(--accent); margin-bottom: 18px; }
 
-.upcoming {
+.details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 24px;
-  padding-block: 72px;
+  gap: 8%;
 }
-.upcoming section:last-child { grid-column: 1 / -1; }
-.upcoming h2 { font-size: 1.5rem; margin-bottom: 16px; }
+.details h3 { margin-bottom: 10px; }
+.details p + h3 { margin-top: 24px; }
+.details a {
+  display: block;
+  width: fit-content;
+  padding-block: 8px;
+  color: var(--accent-strong);
+  text-underline-offset: 4px;
+}
+dt {
+  color: var(--text-primary);
+  font: 700 1.1875rem/1.35 var(--display);
+}
+dt:not(:first-child) { margin-top: 20px; }
+dd {
+  margin-top: 4px;
+  white-space: pre-wrap;
+  font-variant-numeric: tabular-nums;
+}
+.apply-cta {
+  margin-top: 44px;
+  text-align: center;
+}
+
 .placeholder {
   display: grid;
   place-items: center;
@@ -316,7 +379,6 @@ dd { white-space: pre-wrap; font-variant-numeric: tabular-nums; }
   border: 1px dashed var(--border-dashed);
   border-radius: 16px;
 }
-#form .placeholder { min-height: 76px; }
 
 footer {
   text-align: center;
@@ -341,8 +403,8 @@ footer a { display: inline-block; padding: 6px 4px; color: inherit; text-decorat
 }
 
 @media (max-width: 840px) {
-  .about { display: block; }
-  .about h2 { margin-bottom: 24px; }
+  .about-body { display: block; }
+  .about-body h2 { margin-bottom: 24px; }
   .weeks { display: block; }
   .weeks > div + div { margin-top: 16px; }
   .details { gap: 5%; }
@@ -355,28 +417,42 @@ footer a { display: inline-block; padding: 6px 4px; color: inherit; text-decorat
   .menu .brand { margin-inline-end: 0; }
   .brand img { width: 29px; }
   .slogan strong { display: block; }
-  .upcoming { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 48px; }
-  .upcoming h2 { font-size: 1.3125rem; margin-bottom: 12px; }
-  .placeholder { min-height: 96px; }
   .content { width: 88%; }
   h2 { font-size: 1.625rem; }
-  h3, .details h2, .overview h3 { font-size: 1.3125rem; }
+  h3, .roles tbody th { font-size: 1.3125rem; }
   .roles h3, h4, dt { font-size: 1.125rem; }
   .intro { padding-block: calc(14vw + 24px) 44px; }
   .intro h2 { font-size: 1.5rem; }
   main .intro p { text-align: start; text-wrap: pretty; }
-  .about, .roles, .details, .onboarding { padding-block: 48px; }
+  .about, .roles, .onboarding, .apply { padding-block: 48px; }
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+    padding-top: 32px;
+  }
   .roles h2 { margin-bottom: 4px; }
+  .apply h2 { margin-bottom: 28px; }
   .roles tr, .roles tbody th, .roles td, .details, .overview { display: block; }
-  .roles tbody th, .roles tbody td { width: auto; }
-  .roles tbody th { padding: 32px 0 20px; font-size: 1.3125rem; }
+  .roles .col-role, .roles tbody th, .roles .col-desc, .roles tbody td { width: auto; }
+  .roles tbody th { padding: 32px 0 20px; }
   .roles tbody tr:last-child th { padding-bottom: 20px; }
   .roles tbody tr + tr td { border-top: 0; }
   .roles td { padding: 0 0 32px; }
   .roles img { width: 72px; }
-  .details section { margin-top: 36px; }
   .overview img { width: min(85%, 300px); margin: 24px auto 0; }
   .weeks > div { padding: 22px 20px; }
+  .details > div + div { margin-top: 36px; }
+  .apply-cta { margin-top: 36px; }
+  .placeholder { min-height: 96px; }
+  .fab {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 3.875rem;
+    height: 3.875rem;
+    font-size: 0.75rem;
+  }
+  .fab svg { width: 0.875rem; }
   footer { font-size: 0.8125rem; }
 }
 @media (max-width: 360px) {
@@ -384,9 +460,9 @@ footer a { display: inline-block; padding: 6px 4px; color: inherit; text-decorat
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .button { transition: box-shadow 150ms ease-out, transform 150ms ease-out; }
-  .button:active { transform: scale(0.96); }
+  .button, .fab { transition: background-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out; }
+  .button:active, .fab:active { transform: scale(0.96); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .button:hover:not(:active) { transform: translateY(-2px); }
+  .button:hover:not(:active), .fab:hover:not(:active) { transform: translateY(-2px); }
 }

@@ -12,7 +12,7 @@ python3 -m http.server 8080
 
 - `index.html`에서 소개 문구, 리크루팅 안내 및 지원 링크를 수정합니다.
 - ‘지금 바로 지원하세요!’ 버튼은 지원 안내 영역(`#apply`)으로 이동합니다. 지원서 URL이 확정되면 이 버튼의 `href`를 교체하세요.
-- 기존 홈페이지의 HS산토끼체와 KoPubWorld Dotum Medium을 WOFF 부분집합으로 포함했습니다. 현재 문구와 ASCII, 주요 모집 관련 글자를 포함하며, 새로운 글자가 필요할 경우 기존 홈페이지의 원본 TTF로 부분집합을 다시 만들거나 전체 웹폰트를 사용하세요.
+- 메인 제목은 Paperlogy ExtraBold(800), 나머지 제목과 버튼은 Paperlogy Bold(700), 본문은 KoPubWorld Dotum Medium을 사용합니다. 웹폰트에는 현재 문구에 필요한 글자만 포함되어 있어 새 글자가 빠지면 원본에서 해당 웹폰트를 다시 생성하세요. [Paperlogy 라이선스](assets/fonts/Paperlogy-OFL.txt)
 - 캐릭터 이미지는 기존 홈페이지 원본을 WebP로 최적화한 파일입니다.
 
 ## Vercel 배포

@@ -26,6 +26,7 @@
   --side-gap: clamp(28px, 4vw, 48px);
   --surface-page: #ffffff;
   --surface-brand: #77deef;
+  --surface-brand-hover: #92e4ff;
   --surface-subtle: #f7fbfc;
   --surface-footer: #626262;
   --text-primary: #092f47;
@@ -211,8 +212,8 @@ p + p { margin-top: 14px; }
 .button svg path { vector-effect: non-scaling-stroke; }
 .button.primary {
   margin-top: 0;
-  background: var(--accent);
-  color: var(--surface-page);
+  background: var(--surface-brand);
+  color: var(--text-primary);
 }
 .fab {
   position: fixed;
@@ -227,10 +228,10 @@ p + p { margin-top: 14px; }
   width: 4.5rem;
   height: 4.5rem;
   padding-bottom: 2px;
-  border: 1px solid transparent;
+  border: 2px solid var(--surface-brand);
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--surface-page);
+  background: var(--surface-page);
+  color: var(--text-primary);
   box-shadow: var(--shadow-fab);
   font: 700 0.8125rem/1.2 var(--display);
   text-decoration: none;
@@ -252,8 +253,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 main:focus { outline: none; }
 @media (hover: hover) {
   .button:hover { box-shadow: var(--shadow-hover); }
-  .button.primary:hover { background: var(--accent-strong); }
-  .fab:hover { background: var(--accent-strong); box-shadow: var(--shadow-fab-hover); }
+  .button.primary:hover { background: var(--surface-brand-hover); }
+  .fab:hover { background: var(--surface-brand); box-shadow: var(--shadow-fab-hover); }
   .menu a:not(.brand):hover { color: var(--accent-strong); border-bottom-color: var(--accent); }
   .details a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 }
